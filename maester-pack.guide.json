@@ -1,0 +1,97 @@
+{
+  "$schema": "https://maester.dev/schemas/maester-pack-guide-1.0.json",
+  "Summary": "Reports EntraOps privileged access findings in Maester: EAM tier breaches, standing access, account protection, workload and agent identities, PIM, access packages, Access Guardian and changes since the previous EntraOps run. Reads findings.json with no connection, permission or module.",
+  "Prerequisites": [
+    {
+      "Text": "PowerShell 7.4 or later and Maester 3.0 or later."
+    },
+    {
+      "Text": "EntraOps 1.2.0 or later from the PowerShell Gallery. Skip this if your EntraOps repository or pipeline already writes findings.json.",
+      "Command": "Install-PSResource -Name EntraOps -Repository PSGallery -Scope CurrentUser",
+      "Url": "https://www.entraops.com/docs/reportings/index.html#findings"
+    },
+    {
+      "Text": "For the EntraOps assessment: read access to the tenant (for example Global Reader) and a one-time admin consent to the app 'Microsoft Graph Command Line Tools' by an administrator who can grant tenant-wide consent."
+    }
+  ],
+  "Connect": {
+    "Steps": [
+      {
+        "Text": "Run an EntraOps assessment. It signs in interactively, collects and classifies the privileged access but also create a Tenant Governance Snapshot, and saves findings.json to Reports/Findings/data of the EntraOps working folder, where the pack finds it.",
+        "Command": "Invoke-EntraOpsAssessment -TenantName 'contoso.onmicrosoft.com'"
+      }
+    ],
+    "Notes": [
+      "Only role assignments and tiering: add -SkipTenantGovernanceSnapshot. The run is faster and needs no tenant setup or extra consent; the rules on PIM settings, access packages and Conditional Access exclusions (24 of 59) are then skipped in Maester with the reason.",
+      "Already collecting EntraOps data in a repository or pipeline? Skip the assessment: New-EntraOpsReportingData evaluates findings.json from the existing data without collecting it again, or download the EntraOps-Reporting artifact and set EntraOps.FindingsPath to its Findings/data folder.",
+      "Changed EntraOpsConfig.json or the exceptions file after the assessment? Run New-EntraOpsReportingData to evaluate the findings again; it doesn't collect the data again.",
+      "The drift tests (MP.EOPS.8xxx) compare EntraOps runs in the Privilege History: they are skipped unless the assessment runs in a git repository (a clone of your EntraOps repository, or a folder whose results you commit)."
+    ],
+    "More": "https://www.entraops.com/docs/reportings/index.html#findings"
+  },
+  "Run": {
+    "Commands": [
+      {
+        "Text": "Only this pack, without connecting to Microsoft Graph",
+        "Command": "Invoke-Maester -Pack EOPS -SkipBuiltIn -SkipGraphConnect"
+      },
+      {
+        "Text": "Maester's tests and this pack",
+        "Command": "Invoke-Maester -Pack EOPS"
+      }
+    ],
+    "Notes": [
+      "The pack only reads findings.json; it does not call Microsoft Graph or any other service.",
+      "When Microsoft Graph is connected (by Maester or earlier in the session), results of another tenant are skipped. With -SkipGraphConnect the tenant cannot be compared, so each result names the tenant and the date of the EntraOps results.",
+      "The affected objects (users, groups, service principals, Conditional Access policies, access packages) and their EntraOps tier are on Maester's Affected objects page. Add -ExcludeAffectedObjects to leave them out.",
+      "Excluded rules, thresholds and Findings.EmergencyAccessAccounts are set in the Findings section of EntraOpsConfig.json, and exceptions in the EntraOps exceptions file (Findings.ExceptionsFilePath, default ./Classification/FindingExceptions.json). Dismissed findings pass a test; risk-accepted findings without open ones skip it. Expired exceptions report again."
+    ],
+    "Options": [
+      {
+        "Name": "EntraOps.FindingsPath",
+        "Default": "Reports/Findings/data of the EntraOps working folder",
+        "Text": "The findings.json of EntraOps, or the folder that holds it (for example ./EntraOps-Reporting/Findings/data). Without it, the pack reads Reports/Findings/data of ENTRAOPS_ROOT, <home>/EntraOps or the current folder."
+      },
+      {
+        "Name": "EntraOps.MaxFindingsAgeDays",
+        "Default": "7",
+        "Text": "Results older than this are skipped. 0 turns the check off."
+      },
+      {
+        "Name": "EntraOps.ReportsPath",
+        "Default": "The reports two folders above findings.json, when they are there",
+        "Text": "URL (https://...) or local folder of the EntraOps reports for result links (Findings view, Tier Breach Analyzer, EAM Dashboard, PIM/Access Package Flow, CA Analysis). Set None to disable report links; Entra admin center links remain."
+      }
+    ],
+    "More": "https://github.com/Cloud-Architekt/EntraOps-MaesterPack#readme"
+  },
+  "AppOnly": {
+    "Supported": true,
+    "Methods": {
+      "Certificate": true,
+      "ClientSecret": true,
+      "ManagedIdentity": true,
+      "WorkloadIdentity": true
+    },
+    "Text": "The pack needs no permission and no connection. In a pipeline, download the EntraOps-Reporting artifact, set EntraOps.FindingsPath to its Findings/data folder and run the pack without Microsoft Graph, or connect Maester as usual to run it with Maester's own tests.",
+    "Command": "Invoke-Maester -Pack EOPS -SkipBuiltIn -SkipGraphConnect -NonInteractive"
+  },
+  "Support": {
+    "Pack": "https://github.com/Cloud-Architekt/EntraOps-MaesterPack/issues",
+    "Tests": "https://github.com/Cloud-Architekt/EntraOps-MaesterPack/issues"
+  },
+  "Links": [
+    {
+      "Text": "EntraOps",
+      "Url": "https://github.com/Cloud-Architekt/EntraOps"
+    },
+    {
+      "Text": "EntraOps documentation",
+      "Url": "https://www.entraops.com"
+    },
+    {
+      "Text": "Findings and Maester Pack",
+      "Url": "https://www.entraops.com/docs/reportings/index.html#findings"
+    }
+  ]
+}

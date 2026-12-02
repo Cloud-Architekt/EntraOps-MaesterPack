@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/Cloud-Architekt/EntraOps-MaesterPack/blob/main/SECURITY.md
+    about: Report vulnerabilities to the maintainers directly. Do not create an issue.
+  - name: Support
+    url: https://github.com/Cloud-Architekt/EntraOps-MaesterPack/blob/main/SUPPORT.md
+    about: Review support boundaries and where to report a problem before opening an issue.

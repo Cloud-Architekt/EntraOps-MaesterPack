@@ -1,0 +1,5 @@
+{
+  "GlobalSettings": {
+    "EntraOps.FindingsPath": "./EntraOps-Reporting/Findings/data"
+  }
+}
