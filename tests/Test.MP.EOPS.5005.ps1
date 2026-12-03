@@ -11,6 +11,8 @@ function Test-EntraOpsPrivilegedDelegatedControlPlanePermission {
         Title              = 'Delegated permissions classified as Control Plane should be investigated.',
         Severity           = 'Info',
         Product            = 'entra',
+        Mitre              = ('T1528', 'T1550.001'),
+        Control            = 'nist-800-53-r5:AC-6',
         Feature            = 'app-consent',
         Area               = 'privileged-access',
         ResourceType       = 'ServicePrincipal',

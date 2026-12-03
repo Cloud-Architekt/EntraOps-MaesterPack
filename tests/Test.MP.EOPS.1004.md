@@ -10,7 +10,7 @@ EntraOps evaluates this rule as EO.1004 (PrivilegedAssets.ownerLowerTier). The E
 
 | Implementation effort | User impact |
 | --- | --- |
-| Low: Removing an owner is a single change per object. | Low: Former owners lose self-service management and use a scoped role instead. |
+| Low: Removing an owner is a single change per object. | Medium: Former owners lose self-service credential and configuration management, which can break automation such as secret rotation until it uses a scoped, eligible role or a CI/CD workflow. |
 
 #### Dismiss or accept a finding
 

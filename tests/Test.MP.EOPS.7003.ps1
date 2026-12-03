@@ -13,6 +13,8 @@ function Test-EntraOpsPrivilegedUnconstrainedRoleAssignmentDelegation {
         UserImpact         = 'Low',
         ImplementationCost = 'Medium',
         Product            = 'azure',
+        Mitre              = 'T1098.003',
+        Control            = ('nist-800-53-r5:AC-5', 'nist-800-53-r5:AC-6'),
         Feature            = 'access-management',
         Area               = 'privileged-access',
         ResourceType       = 'User',

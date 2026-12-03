@@ -13,6 +13,8 @@ function Test-EntraOpsObjectPawMissing {
         UserImpact         = 'Medium',
         ImplementationCost = 'High',
         Product            = 'entra',
+        Mitre              = ('T1539', 'T1550.004'),
+        Control            = ('nist-800-53-r5:SC-7(15)', 'nist-800-53-r5:AC-6(5)'),
         Feature            = 'devices',
         Area               = 'privileged-access',
         ResourceType       = 'User',

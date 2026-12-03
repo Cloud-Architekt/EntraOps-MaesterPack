@@ -215,7 +215,7 @@ reports.
 ## Versions and contributing
 
 The pack has the version of the EntraOps module it is generated from; releases are tagged `v<Version>`.
-Version 1.2.0 works with EntraOps 1.2.0. The tests, helpers and manifest are generated
+Version 1.2.1 works with EntraOps 1.2.0 and later; the results of EntraOps 1.2.1 add the notes of its rules. The tests, helpers and manifest are generated
 from the EntraOps rule catalog, so most changes belong in [EntraOps](https://github.com/Cloud-Architekt/EntraOps):
 see [CONTRIBUTING.md](CONTRIBUTING.md).
 

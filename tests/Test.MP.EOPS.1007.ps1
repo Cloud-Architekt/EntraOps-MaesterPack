@@ -13,6 +13,8 @@ function Test-EntraOpsObjectParentLowerTier {
         UserImpact         = 'Low',
         ImplementationCost = 'Low',
         Product            = 'entra',
+        Mitre              = ('T1098.001', 'T1078.004'),
+        Control            = 'nist-800-53-r5:AC-6',
         Feature            = 'agent-identities',
         Area               = 'privileged-access',
         ResourceType       = 'Agent',

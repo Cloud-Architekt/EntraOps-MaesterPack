@@ -1,8 +1,8 @@
 {
   "Repository": "https://github.com/Cloud-Architekt/EntraOps",
-  "Version": "1.2.0",
+  "Version": "1.2.1",
   "Commit": "cc887a103323fdac54d43c1f269b7602441aa9ec",
-  "LocalChanges": false,
+  "LocalChanges": true,
   "FindingsSchema": "1.x",
   "Rules": 59
 }

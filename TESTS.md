@@ -9,8 +9,8 @@ All tests in [`tests/`](tests/). Severity and title come from each test's `[Maes
 | Severity | Tests |
 |---|---|
 | Critical | 1 |
-| High | 23 |
-| Medium | 24 |
+| High | 22 |
+| Medium | 25 |
 | Low | 2 |
 | Info | 9 |
 
@@ -49,9 +49,9 @@ All tests in [`tests/`](tests/). Severity and title come from each test's `[Maes
 | [MP.EOPS.3003](tests/Test.MP.EOPS.3003.md) | No Control or Management Plane Azure role is assigned permanently at the root scope. | High | Just-in-time access |
 | [MP.EOPS.3004](tests/Test.MP.EOPS.3004.md) | Control and Management Plane roles that allow permanent eligible assignments should be investigated. | Info | Just-in-time access |
 | [MP.EOPS.3005](tests/Test.MP.EOPS.3005.md) | No permanent active assignment is allowed for Control and Management Plane roles. | Medium | Just-in-time access |
-| [MP.EOPS.3006](tests/Test.MP.EOPS.3006.md) | Activation of Control and Management Plane roles requires MFA or an authentication context. | High | Just-in-time access |
+| [MP.EOPS.3006](tests/Test.MP.EOPS.3006.md) | Activation of Control and Management Plane roles requires MFA or an authentication context. | Medium | Just-in-time access |
 | [MP.EOPS.3007](tests/Test.MP.EOPS.3007.md) | Control Plane roles that can be activated without approval should be investigated. | Info | Just-in-time access |
-| [MP.EOPS.3008](tests/Test.MP.EOPS.3008.md) | Active assignments of Control and Management Plane roles require MFA. | Medium | Just-in-time access |
+| [MP.EOPS.3008](tests/Test.MP.EOPS.3008.md) | Active assignments of Control and Management Plane roles require MFA. | Low | Just-in-time access |
 | [MP.EOPS.3009](tests/Test.MP.EOPS.3009.md) | Activations of Control Plane roles require an authentication context. | Medium | Just-in-time access |
 | [MP.EOPS.3010](tests/Test.MP.EOPS.3010.md) | PIM role settings with approvers require approval to activate. | Medium | Just-in-time access |
 | [MP.EOPS.3011](tests/Test.MP.EOPS.3011.md) | PIM role settings that require an authentication context have one configured. | Medium | Just-in-time access |
@@ -66,7 +66,7 @@ All tests in [`tests/`](tests/). Severity and title come from each test's `[Maes
 | [MP.EOPS.4006](tests/Test.MP.EOPS.4006.md) | No Management Plane object is synchronized from Active Directory. | Medium | Account protection |
 | [MP.EOPS.4007](tests/Test.MP.EOPS.4007.md) | Control, Management and Workload Plane users own no devices other than their privileged access workstation. | Medium | Account protection |
 | [MP.EOPS.4008](tests/Test.MP.EOPS.4008.md) | Control Plane users have an associated privileged access workstation. | Medium | Account protection |
-| [MP.EOPS.4009](tests/Test.MP.EOPS.4009.md) | Control, Management and Workload Plane users are linked to a work account. | Low | Account protection |
+| [MP.EOPS.4009](tests/Test.MP.EOPS.4009.md) | Control, Management and Workload Plane users are linked to a work account. | Medium | Account protection |
 | [MP.EOPS.4010](tests/Test.MP.EOPS.4010.md) | Role assignments of principals managed by other tenants should be investigated. | Info | Account protection |
 | [MP.EOPS.4011](tests/Test.MP.EOPS.4011.md) | No principal managed by another tenant has Control Plane access, apart from the managing tenant. | High | Account protection |
 | [MP.EOPS.5001](tests/Test.MP.EOPS.5001.md) | No service principal of another tenant has Control Plane access, apart from the managing tenant. | High | Workload and agent identities |

@@ -8,7 +8,7 @@ In Microsoft Entra admin center > ID Governance > Entitlement management > Acces
 
 | Implementation effort | User impact |
 | --- | --- |
-| Low: One setting per policy, plus reviewers. | Low: Reviewers confirm access regularly; users without a confirmation lose it. |
+| Medium: Each privileged policy needs a recurring review with reviewers and fallback reviewers of the resource's tier and a decision for reviewers who do not respond. | Medium: Reviewers confirm access regularly; users whose access is not confirmed lose it, including active administrators when a review is missed. |
 
 #### Dismiss or accept a finding
 

@@ -9,10 +9,12 @@ function Test-EntraOpsObjectWorkAccountMissing {
     [MaesterTest(
         Id                 = 'MP.EOPS.4009',
         Title              = 'Control, Management and Workload Plane users are linked to a work account.',
-        Severity           = 'Low',
+        Severity           = 'Medium',
         UserImpact         = 'Low',
         ImplementationCost = 'Low',
         Product            = 'entra',
+        Mitre              = 'None',
+        Control            = ('nist-800-53-r5:AC-2', 'nist-800-53-r5:IA-4'),
         Feature            = 'roles',
         Area               = 'privileged-access',
         ResourceType       = 'User',
