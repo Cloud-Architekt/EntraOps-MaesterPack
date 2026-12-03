@@ -13,6 +13,8 @@ function Test-EntraOpsPrivilegedNestedControlPlaneGroup {
         UserImpact         = 'Low',
         ImplementationCost = 'Medium',
         Product            = 'entra',
+        Mitre              = 'T1098.003',
+        Control            = ('nist-800-53-r5:AC-2', 'nist-800-53-r5:AC-6'),
         Feature            = 'groups',
         Area               = 'privileged-access',
         ResourceType       = 'Group',

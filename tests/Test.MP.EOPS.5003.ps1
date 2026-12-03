@@ -13,6 +13,8 @@ function Test-EntraOpsObjectSponsorMissing {
         UserImpact         = 'Low',
         ImplementationCost = 'Low',
         Product            = 'entra',
+        Mitre              = 'None',
+        Control            = 'nist-800-53-r5:AC-2',
         Feature            = 'agent-identities',
         Area               = 'privileged-access',
         ResourceType       = 'Agent',

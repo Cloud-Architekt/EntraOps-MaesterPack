@@ -13,6 +13,8 @@ function Test-EntraOpsPrivilegedHybridManagementPlane {
         UserImpact         = 'Medium',
         ImplementationCost = 'Medium',
         Product            = 'entra',
+        Mitre              = ('T1078.002', 'T1556.007'),
+        Control            = 'nist-800-53-r5:AC-6(5)',
         Feature            = 'hybrid-identity',
         Area               = 'privileged-access',
         ResourceType       = 'User',

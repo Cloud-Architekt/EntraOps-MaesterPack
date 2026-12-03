@@ -4,7 +4,7 @@
   "Guid": "01964975-3423-4c3e-a3a0-b2510e0d6e39",
   "Name": "EntraOps",
   "Description": "Reports the EntraOps findings on privileged access: Enterprise Access Model tier breaches, classification, standing access, account protection, workload identities, PIM, access packages and drift.",
-  "Version": "1.2.0",
+  "Version": "1.2.1",
   "Publisher": "Cloud-Architekt",
   "License": "MIT",
   "Homepage": "https://github.com/Cloud-Architekt/EntraOps-MaesterPack",

@@ -13,6 +13,8 @@ function Test-EntraOpsPrivilegedAzureRootScopeAssignment {
         UserImpact         = 'Medium',
         ImplementationCost = 'Medium',
         Product            = 'azure',
+        Mitre              = 'T1078.004',
+        Control            = ('nist-800-53-r5:AC-2(6)', 'nist-800-53-r5:AC-6'),
         Feature            = 'access-management',
         Area               = 'privileged-access',
         ResourceType       = 'User',

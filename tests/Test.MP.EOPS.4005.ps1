@@ -13,6 +13,8 @@ function Test-EntraOpsObjectRestrictedManagementGap {
         UserImpact         = 'Low',
         ImplementationCost = 'Medium',
         Product            = 'entra',
+        Mitre              = 'T1098',
+        Control            = ('nist-800-53-r5:AC-5', 'nist-800-53-r5:AC-6(5)'),
         Feature            = 'roles',
         Area               = 'privileged-access',
         ResourceType       = 'User',

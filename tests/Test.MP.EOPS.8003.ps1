@@ -11,6 +11,8 @@ function Test-EntraOpsHistoryNewDelegatedPrivilegedPermission {
         Title              = 'New delegated Control or Management Plane permissions since the previous snapshot should be investigated.',
         Severity           = 'Info',
         Product            = 'entra',
+        Mitre              = 'T1528',
+        Control            = ('nist-800-53-r5:AC-2(4)', 'nist-800-53-r5:CM-3'),
         Feature            = 'app-consent',
         Area               = 'privileged-access',
         ResourceType       = 'ServicePrincipal',
