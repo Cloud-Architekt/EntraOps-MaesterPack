@@ -3,6 +3,15 @@
 All notable changes of the EntraOps Maester Pack. The pack has the version of the EntraOps PowerShell
 module it is generated from; the release workflow uses the section of a version as its release notes.
 
+## 1.2.2
+
+Synced from EntraOps 1.2.2.
+
+- Classification Explorer history names the added and removed role actions and API permission categories.
+- Required modules are imported at the exact installed version that meets the EntraOps requirement.
+- Alternate tier filter warnings are de-duplicated per session or object type.
+- Tenant Governance and ServiceEM reporting and assignment-policy handling are corrected.
+
 ## 1.2.1
 
 For EntraOps 1.2.1; works with the `findings.json` of EntraOps 1.2.0 and later.
